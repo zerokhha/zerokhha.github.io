@@ -7,13 +7,10 @@
       <section class="hero-container" aria-labelledby="hero-title">
         <div class="hero-content">
           <div class="hero-main">
-            <p class="hero-eyebrow">Data Engineer <span>/</span> Portfolio</p>
+            <p class="hero-eyebrow"><span class="hero-signature">{{ site.admin_name }}</span><span aria-hidden="true">/</span> Data Engineer</p>
             {% if site.hero_title != '' %}
-              {% assign hero_name_first = site.hero_title | slice: 0, 4 %}
-              {% assign hero_name_last = site.hero_title | slice: 4, 4 %}
-              <h1 id="hero-title" class="hero-name"><span class="hero-name__light">{{ hero_name_first }}</span><span class="hero-name__bold">{{ hero_name_last }}</span><span class="hero-name__period" aria-hidden="true">.</span></h1>
+              <h1 id="hero-title" class="hero-statement">{{ site.hero_title }}</h1>
             {% endif %}
-            <p class="hero-role">데이터 엔지니어</p>
           </div>
 
           <div class="hero-details">
@@ -21,6 +18,16 @@
               <p class="hero-subtitle">{{ site.hero_subtitle }}</p>
             {% endif %}
 
+            <div class="hero-flow" aria-label="데이터 처리 흐름">
+              <p class="hero-flow__label">Data lifecycle</p>
+              <ol class="hero-flow__steps">
+                <li><span>01</span><strong>수집</strong></li>
+                <li><span>02</span><strong>모델링</strong></li>
+                <li><span>03</span><strong>운영</strong></li>
+              </ol>
+            </div>
+
+            <div class="hero-details__footer">
             {% if site.hero_intro != '' %}
               <ul class="hero-tags" aria-label="주요 기술">
                 {% assign hero_tags = site.hero_intro | split: '•' %}
@@ -32,6 +39,7 @@
 
             <div class="hero-actions">
               <a class="hero-action hero-action--primary" href="#portfolio">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+            </div>
             </div>
           </div>
         </div>
