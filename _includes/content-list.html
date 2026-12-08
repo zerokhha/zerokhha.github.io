@@ -3,6 +3,14 @@
   {% if work_link == nil or work_link == '' %}
     {% assign work_link = post.url %}
   {% endif %}
+  {% assign detail_post = site.posts | where: "url", work_link | first %}
+  {% assign work_summary = post.excerpt | strip_html | strip %}
+  {% if work_summary == nil or work_summary == '' %}
+    {% assign work_summary = detail_post.excerpt | strip_html | strip %}
+  {% endif %}
+  {% if work_summary == nil or work_summary == '' %}
+    {% assign work_summary = post.summary_en | strip_html | strip %}
+  {% endif %}
   <div class="work-item__topline">
     {% if post.lead_text %}
       <span class="work-period">{{ post.lead_text }}</span>
@@ -14,8 +22,8 @@
     {% endif %}
   </div>
   <h3 class="work-title"><a href="{{ work_link | relative_url }}">{{ post.title }}</a></h3>
-  {% if post.summary_en %}
-    <p class="work-summary-en">{{ post.summary_en }}</p>
+  {% if work_summary != nil and work_summary != '' %}
+    <p class="work-summary">{{ work_summary | truncate: 160 }}</p>
   {% endif %}
   {% if post.tech_stack %}
     <div class="work-tech-list" aria-label="Technology stack">
@@ -25,7 +33,6 @@
       {% endfor %}
     </div>
   {% endif %}
-  <p class="work-excerpt">{% if post.excerpt %}{{ post.excerpt | strip_html | truncate: 200 }}{% else %}{{ post.content | strip_html | truncate: 200 }}{% endif %}</p>
   <p>
     <a class="work-link" href="{{ work_link | relative_url }}">
       {{ post.button_text | default: "View case study" }} <span aria-hidden="true">→</span>

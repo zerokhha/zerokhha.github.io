@@ -4,41 +4,36 @@
 
     <div class="col-md-12">
 
-      <div class="hero-container">
-
+      <section class="hero-container" aria-labelledby="hero-title">
         <div class="hero-content">
+          <div class="hero-main">
+            <p class="hero-eyebrow">Data Engineer <span>/</span> Portfolio</p>
+            {% if site.hero_title != '' %}
+              <h1 id="hero-title">{{ site.hero_title }}<span aria-hidden="true">.</span></h1>
+            {% endif %}
+            <p class="hero-role">데이터 엔지니어</p>
+          </div>
 
-          {% if site.hero_title != '' %}
-            <h1 class="text-center">{{site.hero_title}}</h1>
-          {% endif %}
-
-          {% if site.hero_subtitle != '' or site.hero_intro != '' or site.enable_contact == true %}
-          <p class="text-center hero-subtitle">
-              {% if site.hero_subtitle != '' %}
-              {{site.hero_subtitle}}
+          <div class="hero-details">
+            {% if site.hero_subtitle != '' %}
+              <p class="hero-subtitle">{{ site.hero_subtitle }}</p>
             {% endif %}
 
-            {% if site.enable_contact == true %}
-            {% include contact.html %}
+            {% if site.hero_intro != '' %}
+              <ul class="hero-tags" aria-label="주요 기술">
+                {% assign hero_tags = site.hero_intro | split: '•' %}
+                {% for technology in hero_tags %}
+                  <li>{{ technology | strip }}</li>
+                {% endfor %}
+              </ul>
             {% endif %}
-          </p>
-          {% if site.hero_intro != '' %}
-          <p class="text-center hero-tags">
-              {{site.hero_intro}}
-          </p>
-          {% endif %}
-          {% if site.enable_contact == true %}
-          {% include contact-modal.html %}
-          {% endif %}
-          {% endif %}
 
+            <div class="hero-actions">
+              <a class="hero-action hero-action--primary" href="#portfolio">프로젝트 보기 <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
         </div>
-
-      </div>
-
-      <!-- <a class="section-jump text-center" href="#portfolio">
-        <i class="fa fa-angle-down fa-3x"></i>
-      </a> -->
+      </section>
 
     </div>
 

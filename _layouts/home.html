@@ -11,9 +11,14 @@
             <div class="text-center">
             
 
-            <h2 class="section-title text-center" style="margin-top: 50px; margin-bottom: 10px;"> Work Experience </h2>
-            <p class="section-subtitle text-center">Professional projects and production-grade work</p>
-            <div class="break" style="margin-bottom: 30px;"></div>
+            <section class="project-section" aria-labelledby="work-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">01 <span>/</span> Professional</p>
+                <h2 class="section-title" id="work-heading">Work Experience</h2>
+              </div>
+              <p class="section-subtitle">Professional projects and production-grade work</p>
+            </div>
 
             {% assign work_posts = site.posts | where: "categories", "work" | sort: "date" | reverse %}
             {% if work_posts.size > 0 %}
@@ -25,13 +30,18 @@
                 {% endfor %}
               </div>
             {% else %}
-              <p class="text-center" style="color: #bbb; margin-bottom: 50px;">No registered professional projects available.</p>
+              <p class="empty-state">No registered professional projects available.</p>
             {% endif %}
+            </section>
 
-
-            <h2 class="section-title text-center" style="margin-top: 100px; margin-bottom: 10px;"> Personal Projects</h2>
-            <p class="section-subtitle text-center">Side projects and toy projects for exploration</p>
-            <div class="break" style="margin-bottom: 30px;"></div>
+            <section class="project-section project-section--personal" aria-labelledby="personal-heading">
+            <div class="section-heading">
+              <div>
+                <p class="section-kicker">02 <span>/</span> Independent</p>
+                <h2 class="section-title" id="personal-heading">Personal Projects</h2>
+              </div>
+              <p class="section-subtitle">Independent builds and experiments</p>
+            </div>
 
             {% assign personal_posts = site.posts | where: "categories", "personal" | sort: "date" | reverse %}
             {% if personal_posts.size > 0 %}
@@ -43,8 +53,9 @@
                 {% endfor %}
               </div>
             {% else %}
-              <p class="text-center" style="color: #bbb;">No registered personal projects available.</p>
+              <p class="empty-state">No registered personal projects available.</p>
             {% endif %}
+            </section>
 
           </div>
         </div>
