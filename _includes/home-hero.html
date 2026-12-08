@@ -9,7 +9,9 @@
           <div class="hero-main">
             <p class="hero-eyebrow">Data Engineer <span>/</span> Portfolio</p>
             {% if site.hero_title != '' %}
-              <h1 id="hero-title">{{ site.hero_title }}<span aria-hidden="true">.</span></h1>
+              {% assign hero_name_first = site.hero_title | slice: 0, 4 %}
+              {% assign hero_name_last = site.hero_title | slice: 4, 4 %}
+              <h1 id="hero-title" class="hero-name"><span class="hero-name__light">{{ hero_name_first }}</span><span class="hero-name__bold">{{ hero_name_last }}</span><span class="hero-name__period" aria-hidden="true">.</span></h1>
             {% endif %}
             <p class="hero-role">데이터 엔지니어</p>
           </div>

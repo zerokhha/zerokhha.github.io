@@ -788,17 +788,32 @@ pre {
     }
 
     .portfolio-home .hero-content h1 {
+      display: flex;
+      align-items: baseline;
+      gap: 0.08em;
       margin: 0;
       color: #1b334d;
-      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-family: 'Nanum Gothic', 'Noto Sans KR', sans-serif;
       font-size: clamp(56px, 7vw, 86px);
-      font-weight: 600;
-      letter-spacing: -0.065em;
+      font-weight: 400;
+      letter-spacing: -0.05em;
       line-height: 1;
     }
 
-    .portfolio-home .hero-content h1 span {
-      color: #637d98;
+    .portfolio-home .hero-name__light {
+      color: #71859a;
+      font-weight: 300;
+    }
+
+    .portfolio-home .hero-name__bold {
+      color: #1b334d;
+      font-weight: 700;
+    }
+
+    .portfolio-home .hero-name__period {
+      margin-left: -0.08em;
+      color: #a0afbd;
+      font-weight: 300;
     }
 
     .portfolio-home .hero-role {
@@ -1137,6 +1152,9 @@ pre {
 
     .portfolio-interior article {
       margin: 3em 0 5em;
+      font-family: 'Nanum Gothic', 'Noto Sans KR', sans-serif;
+      font-weight: 400;
+      line-height: 1.85;
     }
 
     .portfolio-interior article:before {
@@ -1168,12 +1186,20 @@ pre {
     .portfolio-interior article h3,
     .portfolio-interior article h4 {
       color: #1d344c;
-      font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      font-family: 'Nanum Gothic', 'Noto Sans KR', sans-serif;
+      font-weight: 600;
     }
 
     .portfolio-interior article p,
     .portfolio-interior article li {
       color: #344c68;
+      font-family: inherit;
+      font-weight: 400;
+      line-height: 1.85;
+    }
+
+    .portfolio-interior article strong {
+      font-weight: 600;
     }
 
     .portfolio-interior article hr {
@@ -1201,10 +1227,12 @@ pre {
 
     .portfolio-interior .work-card__title {
       font-size: 22px;
+      font-weight: 600;
     }
 
     .portfolio-interior .work-card__lede {
       color: #405166;
+      font-weight: 400;
     }
 
     .portfolio-interior .post-section {
@@ -1224,6 +1252,11 @@ pre {
 
     .portfolio-interior .post-section--result {
       background: #fff;
+    }
+
+    .portfolio-interior .post-section h3,
+    .portfolio-interior .post-section h4 {
+      font-weight: 600;
     }
 
     .portfolio-interior .post-section h3,
